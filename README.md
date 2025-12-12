@@ -1,46 +1,50 @@
-# Getting Started with Create React App
+# ecom-frontend
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+React frontend for a simple e-commerce application. Provides product listing, product detail pages, cart/checkout flow, and basic admin views. This repository contains the client-side code — a separate backend serves the API endpoints.
 
-## Available Scripts
+**Key technologies:** React, React Router, Tailwind CSS, Axios
 
-In the project directory, you can run:
+**Quick Start**
+- **Prerequisites:** Node.js and npm (or yarn)
+- **Install dependencies:**
 
-### `npm start`
+	npm install
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in the browser.
+- **Run (development):**
 
-The page will reload if you make edits.\
-You will also see any lint errors in the console.
+	npm start
 
-### `npm test`
+- **Build (production):**
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+	npm run build
 
-### `npm run build`
+- **Run tests:**
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+	npm test
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+**Configuration**
+- The frontend calls a backend API. By default the base URL is set in `src/services/api.js` as `http://localhost:8080/api`.
+- To point the app to a different backend, update `API_BASE_URL` inside `src/services/api.js` or modify the file to read from an environment variable (recommended for production).
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+**Project Structure (summary)**
+- **public/**: static assets and `index.html`.
+- **src/**: application source
+	- **App.jsx, index.js**: application entry and routing.
+	- **components/**: reusable UI components (`Navbar`, `Footer`, `ProductCard`, `ProductGrid`, `Sidebar`, `QuantitySelector`).
+	- **pages/**: route pages (`Home`, `ProductDetail`, `Cart`, `Checkout`, `Login`, `AdminDashboard`).
+	- **context/**: `AuthContext.js` for authentication state.
+	- **services/**: `api.js` contains Axios calls to the backend API.
 
-### `npm run eject`
+**Notable scripts**
+- `start` — runs the development server (react-scripts).
+- `build` — creates production build.
+- `test` — runs the test runner.
 
-**Note: this is a one-way operation. Once you `eject`, you can’t go back!**
+**Notes & Recommendations**
+- The project currently hardcodes the API URL in `src/services/api.js`. For flexibility, update it to use an environment variable such as `REACT_APP_API_BASE_URL` and fall back to the current default.
+- Tailwind is included as a dev dependency. If you plan to extend styling, check `tailwind.config.js` and `postcss` setup.
+- The app uses `axios` for HTTP requests. Add interceptors for auth tokens if you implement JWT-based auth in the backend.
 
-If you aren’t satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+This frontend is designed to work with the backend. Backend source and instructions are in the repository:
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you’re on your own.
-
-You don’t have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn’t feel obligated to use this feature. However we understand that this tool wouldn’t be useful if you couldn’t customize it when you are ready for it.
-
-## Learn More
-
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
-
-To learn React, check out the [React documentation](https://reactjs.org/).
+https://github.com/nimeshahendahewa/ecom-backend.git
